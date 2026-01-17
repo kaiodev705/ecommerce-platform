@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore | E-commerce Profissional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f9f9f9;
+            --dark-color: #333;
+            --gray-color: #ecf0f1;
+            --success-color: #27ae60;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header e Navegação */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            margin-left: 20px;
+            color: var(--dark-color);
+            font-size: 20px;
+            position: relative;
+        }
+
+        .nav-icons a:hover {
+            color: var(--secondary-color);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Seção de Produtos */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .product-category {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .product-price {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .add-to-cart i {
+            margin-right: 8px;
+        }
+
+        /* Seção de Categorias */
+        .categories {
+            background-color: var(--gray-color);
+            padding: 60px 0;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .category-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Modal do Carrinho */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.4s ease;
+            z-index: 1001;
+            overflow-y: auto;
+        }
+
+        .cart-modal.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-color);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+
+        .cart-item-details h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            background-color: var(--gray-color);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .item-quantity {
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .remove-btn:hover {
+            background-color: #ff5252;
+        }
+
+        .cart-total {
+            padding: 20px;
+            background-color: var(--gray-color);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+
+        /* Notificações */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 4px;
+            z-index: 1002;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease;
+            font-weight: 500;
+            max-width: 300px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: transform 0.3s, opacity 0.3s;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cart-modal {
+                max-width: 100%;
+            }
+        }
+
+        /* Página de conteúdo */
+        .page-content {
+            padding: 60px 0;
+            min-height: 60vh;
+        }
+
+        .page-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .page-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .page-content ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .page-content li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com Navegação -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Tech<span>Store</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Início</a></li>
+                <li><a href="#products">Produtos</a></li>
+                <li><a href="#categories">Categorias</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <a href="#" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="#" id="userBtn">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="#" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Página Inicial -->
+    <section id="home" class="page-section">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>As Melhores Tecnologias para Você</h1>
+                <p>Encontre os produtos eletrônicos mais modernos com os melhores preços do mercado. Smartphones, laptops, acessórios e muito mais.</p>
+                <a href="#products" class="btn">Ver Produtos</a>
+            </div>
+        </section>
+
+        <!-- Seção de Categorias -->
+        <section id="categories" class="categories">
+            <div class="container">
+                <h2 class="section-title">Nossas Categorias</h2>
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Smartphones</h3>
+                        <p>Os melhores smartphones do mercado</p>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-laptop"></i>
+                        <h3>Laptops</h3>
+                        <p>Computadores portáteis de alta performance</p>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-tablet-alt"></i>
+                        <h3>Tablets</h3>
+                        <p>Tablets para trabalho e entretenimento</p>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-headphones"></i>
+                        <h3>Áudio</h3>
+                        <p>Fones de ouvido e equipamentos de som</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos em Destaque -->
+        <section id="products" class="container">
+            <h2 class="section-title">Produtos em Destaque</h2>
+            <div class="products-grid">
+                <!-- Produtos serão carregados via JavaScript -->
+            </div>
+        </section>
+    </section>
+
+    <!-- Página Sobre -->
+    <section id="about" class="page-section" style="display: none;">
+        <div class="container page-content">
+            <h1>Sobre a TechStore</h1>
+            <p>A TechStore nasceu da paixão por tecnologia e da vontade de oferecer aos nossos clientes os melhores produtos do mercado. Somos uma empresa dedicada a trazer as últimas novidades tecnológicas com qualidade e preços competitivos.</p>
+            
+            <h2>Nossa Missão</h2>
+            <p>Proporcionar aos nossos clientes acesso às melhores tecnologias, com atendimento personalizado e suporte técnico especializado.</p>
+            
+            <h2>Nossos Valores</h2>
+            <ul>
+                <li>Qualidade nos produtos e serviços</li>
+                <li>Transparência nas relações</li>
+                <li>Inovação constante</li>
+                <li>Compromisso com o cliente</li>
+                <li>Sustentabilidade ambiental</li>
+            </ul>
+            
+            <h2>Nossa História</h2>
+            <p>Fundada em 2010, a TechStore começou como uma pequena loja física em São Paulo. Com o crescimento do e-commerce, expandimos nossa atuação para todo o Brasil, mantendo sempre o compromisso com a qualidade e satisfação dos nossos clientes.</p>
+        </div>
+    </section>
+
+    <!-- Página Contato -->
+    <section id="contact" class="page-section" style="display: none;">
+        <div class="container page-content">
+            <h1>Entre em Contato</h1>
+            <p>Tem alguma dúvida, sugestão ou precisa de ajuda? Entre em contato conosco!</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px;">
+                <div>
+                    <h2>Informações de Contato</h2>
+                    <ul class="footer-links" style="margin-top: 20px;">
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 - São Paulo, SP</li>
+                        <li><i class="fas fa-phone"></i> (11) 9999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@techstore.com.br</li>
+                        <li><i class="fas fa-clock"></i> Segunda a Sexta: 9h às 18h</li>
+                    </ul>
+                    
+                    <div class="social-icons" style="margin-top: 30px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h2>Formulário de Contato</h2>
+                    <form id="contactForm" style="margin-top: 20px;">
+                        <div style="margin-bottom: 15px;">
+                            <input type="text" placeholder="Seu nome" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Poppins', sans-serif;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <input type="email" placeholder="Seu e-mail" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Poppins', sans-serif;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <textarea placeholder="Sua mensagem" rows="5" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Poppins', sans-serif;"></textarea>
+                        </div>
+                        <button type="button" class="btn" style="width: 100%;" onclick="enviarMensagem()">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechStore</h3>
+                    <p>Somos uma loja especializada em produtos de tecnologia, oferecendo as melhores marcas com garantia e suporte técnico.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#products">Produtos</a></li>
+                        <li><a href="#categories">Categorias</a></li>
+                        <li><a href="#about">Sobre Nós</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categorias</h3>
+                    <ul class="footer-links">
+                        <li><a href="#categories">Smartphones</a></li>
+                        <li><a href="#categories">Laptops</a></li>
+                        <li><a href="#categories">Tablets</a></li>
+                        <li><a href="#categories">Acessórios</a></li>
+                        <li><a href="#categories">Áudio</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 - São Paulo, SP</li>
+                        <li><i class="fas fa-phone"></i> (11) 9999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@techstore.com.br</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 TechStore. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal do Carrinho -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>Seu Carrinho</h2>
+            <button class="close-cart" id="closeCartBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Itens do carrinho serão inseridos aqui -->
+            <p class="empty-cart-message" id="emptyCartMessage">Seu carrinho está vazio</p>
+        </div>
+        
+        <div class="cart-total">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cartTotal">R$ 0,00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Finalizar Compra</button>
+        </div>
+    </div>
+    
+    <!-- Overlay para o modal -->
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        // Dados dos produtos
+        const products = [
+            {
+                id: 1,
+                name: "iPhone 14 Pro",
+                price: 7999.99,
+                image: "https://images.unsplash.com/photo-1663499482523-1c0c1eae618d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Smartphones"
+            },
+            {
+                id: 2,
+                name: "Samsung Galaxy S23 Ultra",
+                price: 7299.99,
+                image: "https://images.unsplash.com/photo-1678550168495-4c57c50934b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Smartphones"
+            },
+            {
+                id: 3,
+                name: "MacBook Pro 14",
+                price: 12499.99,
+                image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Laptops"
+            },
+            {
+                id: 4,
+                name: "Dell XPS 13",
+                price: 8499.99,
+                image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Laptops"
+            },
+            {
+                id: 5,
+                name: "iPad Pro 12.9",
+                price: 9999.99,
+                image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Tablets"
+            },
+            {
+                id: 6,
+                name: "Samsung Galaxy Tab S8",
+                price: 5699.99,
+                image: "https://images.unsplash.com/photo-1640794007466-5c5e81b3cbd0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Tablets"
+            },
+            {
+                id: 7,
+                name: "AirPods Pro",
+                price: 1999.99,
+                image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Áudio"
+            },
+            {
+                id: 8,
+                name: "Smartwatch Apple Watch Series 8",
+                price: 4299.99,
+                image: "https://images.unsplash.com/photo-1579586337278-3f6a89d84e31?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Acessórios"
+            }
+        ];
+
+        // Carrinho de compras
+        let cart = [];
+        const cartCountElement = document.getElementById('cartCount');
+        const cartItemsElement = document.getElementById('cartItems');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const cartTotalElement = document.getElementById('cartTotal');
+        const cartModal = document.getElementById('cartModal');
+        const overlay = document.getElementById('overlay');
+        const cartBtn = document.getElementById('cartBtn');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const searchBtn = document.getElementById('searchBtn');
+        const userBtn = document.getElementById('userBtn');
+
+        // Páginas
+        const homePage = document.getElementById('home');
+        const aboutPage = document.getElementById('about');
+        const contactPage = document.getElementById('contact');
+
+        // Inicializar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            updateCart();
+            
+            // Abrir/fechar carrinho
+            cartBtn.addEventListener('click', openCart);
+            closeCartBtn.addEventListener('click', closeCart);
+            overlay.addEventListener('click', closeCart);
+            
+            // Finalizar compra
+            checkoutBtn.addEventListener('click', checkout);
+            
+            // Menu mobile
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            
+            // Botões de pesquisa e usuário
+            searchBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Funcionalidade de pesquisa em desenvolvimento!');
+            });
+            
+            userBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Área do usuário em desenvolvimento!');
+            });
+            
+            // Navegação entre páginas
+            setupNavigation();
+            
+            // Fechar modal ao pressionar ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeCart();
+            });
+        });
+
+        // Configurar navegação
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-links a');
+            const footerLinks = document.querySelectorAll('.footer-links a');
+            
+            // Menu principal
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href').substring(1);
+                    navigateTo(target);
+                    
+                    // Atualizar menu ativo
+                    navItems.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Fechar menu mobile se aberto
+                    closeMobileMenu();
+                });
+            });
+            
+            // Links do footer
+            footerLinks.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href').substring(1);
+                    navigateTo(target);
+                    
+                    // Atualizar menu ativo
+                    navItems.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href').substring(1) === target) {
+                            link.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Inicializar na página home
+            navigateTo('home');
+        }
+
+        // Navegar para uma página
+        function navigateTo(page) {
+            // Esconder todas as páginas
+            homePage.style.display = 'none';
+            aboutPage.style.display = 'none';
+            contactPage.style.display = 'none';
+            
+            // Mostrar página selecionada
+            if (page === 'home') {
+                homePage.style.display = 'block';
+            } else if (page === 'about') {
+                aboutPage.style.display = 'block';
+            } else if (page === 'contact') {
+                contactPage.style.display = 'block';
+            } else if (page === 'products' || page === 'categories') {
+                homePage.style.display = 'block';
+                // Rolar para a seção específica
+                setTimeout(() => {
+                    const element = document.getElementById(page);
+                    if (element) {
+                        element.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 100);
+            }
+            
+            // Rolar para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Renderizar produtos na página
+        function renderProducts() {
+            const productsGrid = document.querySelector('.products-grid');
+            productsGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-category">${product.category}</p>
+                        <p class="product-price">R$ ${product.price.toFixed(2).replace('.', ',')}</p>
+                        <button class="add-to-cart" data-id="${product.id}">
+                            <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Adicionar eventos aos botões "Adicionar ao Carrinho"
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', addToCart);
+            });
+        }
+
+        // Adicionar produto ao carrinho
+        function addToCart(event) {
+            const productId = parseInt(event.target.closest('button').getAttribute('data-id'));
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) return;
+            
+            // Verificar se o produto já está no carrinho
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${product.name} adicionado ao carrinho!`);
+        }
+
+        // Atualizar carrinho
+        function updateCart() {
+            // Atualizar contador do carrinho
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountElement.textContent = totalItems;
+            
+            // Atualizar lista de itens no modal
+            renderCartItems();
+            
+            // Atualizar total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotalElement.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        // Renderizar itens do carrinho
+        function renderCartItems() {
+            cartItemsElement.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                return;
+            }
+            
+            emptyCartMessage.style.display = 'none';
+            
+            cart.forEach(item => {
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                cartItemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p class="cart-item-price">R$ ${item.price.toFixed(2).replace('.', ',')}</p>
+                        <div class="cart-item-actions">
+                            <button class="quantity-btn decrease-btn" data-id="${item.id}">-</button>
+                            <span class="item-quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase-btn" data-id="${item.id}">+</button>
+                            <button class="remove-btn" data-id="${item.id}" title="Remover">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                cartItemsElement.appendChild(cartItemElement);
+            });
+            
+            // Adicionar eventos aos botões de quantidade e remover
+            document.querySelectorAll('.decrease-btn').forEach(button => {
+                button.addEventListener('click', decreaseQuantity);
+            });
+            
+            document.querySelectorAll('.increase-btn').forEach(button => {
+                button.addEventListener('click', increaseQuantity);
+            });
+            
+            document.querySelectorAll('.remove-btn').forEach(button => {
+                button.addEventListener('click', removeFromCart);
+            });
+        }
+
+        // Diminuir quantidade
+        function decreaseQuantity(event) {
+            const productId = parseInt(event.target.getAttribute('data-id'));
+            const item = cart.find(item => item.id === productId);
+            
+            if (item && item.quantity > 1) {
+                item.quantity -= 1;
+            } else {
+                cart = cart.filter(item => item.id !== productId);
+            }
+            
+            updateCart();
+        }
+
+        // Aumentar quantidade
+        function increaseQuantity(event) {
+            const productId = parseInt(event.target.getAttribute('data-id'));
+            const item = cart.find(item => item.id === productId);
+            
+            if (item) {
+                item.quantity += 1;
+            }
+            
+            updateCart();
+        }
+
+        // Remover item do carrinho
+        function removeFromCart(event) {
+            const productId = parseInt(event.target.closest('button').getAttribute('data-id'));
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            showNotification('Produto removido do carrinho!');
+        }
+
+        // Abrir modal do carrinho
+        function openCart() {
+            cartModal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fechar modal do carrinho
+        function closeCart() {
+            cartModal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Finalizar compra
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio! Adicione produtos antes de finalizar a compra.');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const confirmacao = confirm(`Compra finalizada com sucesso!\n\nTotal: R$ ${total.toFixed(2).replace('.', ',')}\n\nClique em OK para continuar.`);
+            
+            if (confirmacao) {
+                // Limpar carrinho
+                cart = [];
+                updateCart();
+                closeCart();
+                showNotification('Compra finalizada com sucesso! Obrigado por comprar na TechStore.');
+            }
+        }
+
+        // Enviar mensagem de contato
+        function enviarMensagem() {
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+            navigateTo('home');
+        }
+
+        // Mostrar notificação
+        function showNotification(message) {
+            // Criar elemento de notificação
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Remover após 3 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Menu mobile
+        function toggleMobileMenu() {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function closeMobileMenu() {
+            navLinks.classList.remove('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+    </script>
+</body>
+</html>
